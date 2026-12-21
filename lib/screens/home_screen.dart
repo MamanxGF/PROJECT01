@@ -131,13 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   List<HourlyForecast> _nextHours(WeatherData weather) {
-    final now = DateTime.now();
-    final upcoming = weather.hourly
-        .where((item) => item.time.toLocal().isAfter(now.subtract(
-              const Duration(minutes: 30),
-            )))
-        .toList();
-    return upcoming.take(24).toList();
+    return _upcomingForecastHours(weather, 24);
   }
 }
 
@@ -407,10 +401,10 @@ class _MetricsGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final current = weather.current;
-    final rainChance = weather.hourly.isEmpty
+    final nextHours = _upcomingForecastHours(weather, 6);
+    final rainChance = nextHours.isEmpty
         ? 0
-        : weather.hourly
-            .take(6)
+        : nextHours
             .map((item) => item.precipitationProbability)
             .fold<double>(0, (a, b) => a > b ? a : b);
     return LayoutBuilder(
@@ -802,7 +796,8 @@ class _RainAlertCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final nextHours = weather?.hourly.take(6).toList() ?? [];
+    final nextHours =
+        weather == null ? <HourlyForecast>[] : _upcomingForecastHours(weather, 6);
     final chance = nextHours.isEmpty
         ? null
         : nextHours
@@ -853,4 +848,14 @@ class _RainAlertCard extends StatelessWidget {
       ),
     );
   }
+}
+
+List<HourlyForecast> _upcomingForecastHours(WeatherData weather, int count) {
+  final now = DateTime.now();
+  return weather.hourly
+      .where((item) => item.time.toLocal().isAfter(
+            now.subtract(const Duration(minutes: 30)),
+          ))
+      .take(count)
+      .toList();
 }
