@@ -219,11 +219,23 @@ class _LocationHeading extends StatelessWidget {
         ),
         const SizedBox(width: 6),
         Expanded(
-          child: Text(
-            'PT HWASEUNG INDONESIA · JEPARA',
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  letterSpacing: 0.8,
-                ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'YOUR ACTIVE LOCATION',
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      letterSpacing: 0.8,
+                    ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                'PT HWASEUNG INDONESIA · JEPARA',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontSize: 11,
+                    ),
+              ),
+            ],
           ),
         ),
         Text(
