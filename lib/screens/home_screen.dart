@@ -93,6 +93,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             const _LoadingMetrics()
                           else
                             _MetricsGrid(weather: weather),
+                          const SizedBox(height: 14),
+                          _RainAlertCard(weather: weather),
                           const SizedBox(height: 30),
                           _SectionHeading(
                             title: 'Hourly forecast',
@@ -779,4 +781,64 @@ String _formatTime(DateTime dateTime) {
 String _weekday(DateTime date) {
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   return days[date.weekday - 1];
+}
+
+class _RainAlertCard extends StatelessWidget {
+  const _RainAlertCard({required this.weather});
+
+  final WeatherData? weather;
+
+  @override
+  Widget build(BuildContext context) {
+    final nextHours = weather?.hourly.take(6).toList() ?? [];
+    final chance = nextHours.isEmpty
+        ? null
+        : nextHours
+            .map((item) => item.precipitationProbability)
+            .fold<double>(0, (a, b) => a > b ? a : b);
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: const Color(0xFF102A35),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: AppColors.success.withValues(alpha: 0.28)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: AppColors.success.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: const Icon(
+              Icons.notifications_active_outlined,
+              color: AppColors.success,
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Smart Rain Alert',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  chance == null
+                      ? 'Rain monitoring will be available when forecast data loads.'
+                      : 'Highest rain probability in the next 6 hours: '
+                          '${chance.round()}%. Automatic notifications are planned for a later phase.',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
