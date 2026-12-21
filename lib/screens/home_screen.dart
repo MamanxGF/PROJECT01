@@ -797,7 +797,7 @@ class _RainAlertCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final nextHours =
-        weather == null ? <HourlyForecast>[] : _upcomingForecastHours(weather, 6);
+        weather == null ? <HourlyForecast>[] : _upcomingForecastHours(weather!, 6);
     final chance = nextHours.isEmpty
         ? null
         : nextHours
