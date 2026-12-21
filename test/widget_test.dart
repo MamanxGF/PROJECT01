@@ -7,6 +7,6 @@ void main() {
 
     expect(find.text('PROJECT1'), findsOneWidget);
     expect(find.text('Smart Rain Alert'), findsOneWidget);
-    expect(find.text('Hourly forecast'), findsOneWidget);
+    expect(find.text('YOUR ACTIVE LOCATION'), findsOneWidget);
   });
 }
